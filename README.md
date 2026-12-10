@@ -64,10 +64,23 @@ MONITORING ──(|a| < 0.5 g)──► FREEFALL ──(|a| > 1.5 g)──► CH
 | Alarm triggered too early or never | Stillness was measured while the impact was still settling | Added a 1 s settle window and a `stillSince` timer that resets on movement |
 | Hard to test by dragging sliders | Timing a free fall + impact by hand was unreliable | Added serial test injection (`f`) with a fixed fall profile |
 | "OLED fail" on start-up | RAM exhausted: strings stored in RAM plus the 1 KB display buffer | Moved strings to flash with `F()` |
+## Automated testing
 
+`test_fall_detector.py` is a Python test harness that drives the device over serial
+(Wokwi for VS Code exposes a virtual serial port via RFC2217; the same script works on a real Uno over USB).
+
+| Test | What it checks | Result |
+|---|---|---|
+| No false alarm at rest | No state change in 5 s with no input | PASS |
+| Full fall sequence | FREEFALL → IMPACT → ALARM → ALERT_SENT in order; alarm 2.5–5 s after fall (measured 3.65 s); 10 s cancel window (measured 10.05 s) | PASS |
+| Cancel during alarm | CANCELLED within 0.5 s (measured 94 ms); alert never sent | PASS |
+
+**12/12 checks passing.** Each run saves `test_report.txt` with results and a timestamped serial log.
+
+Run it: compile with `arduino-cli compile --fqbn arduino:avr:uno --output-dir build .`,
+start the simulator in VS Code, then `python3 test_fall_detector.py`.
 ## Next steps
 
-- Python test harness that drives the device over serial and checks every state transition
 - Port to ESP32 and send a real phone notification on ALERT_SENT
 - Tune thresholds with real-world movement data
 
