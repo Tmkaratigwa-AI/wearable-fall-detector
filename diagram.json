@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "Mkay Trece",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 106.2, "left": 210.6, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": 435.14, "left": 153.83, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 483.82, "left": 443.92, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -13, "left": 345.6, "attrs": { "color": "green", "xray": "1" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -64.8, "left": 481.8, "attrs": { "volume": "1" } },
+    { "type": "wokwi-led", "id": "led1", "top": 169.2, "left": 685.4, "attrs": { "color": "red" } }
+  ],
+  "connections": [
+    [ "oled1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "oled1:GND", "uno:GND.2", "black", [ "v0" ] ],
+    [ "oled1:SDA", "uno:A4", "green", [ "v0" ] ],
+    [ "oled1:SCL", "uno:A5", "green", [ "v0" ] ],
+    [ "imu1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "imu1:GND", "uno:GND.3", "black", [ "v0" ] ],
+    [ "imu1:SDA", "uno:A4", "green", [ "v0" ] ],
+    [ "imu1:SCL", "uno:A5", "green", [ "v0" ] ],
+    [ "btn1:1.r", "uno:2", "green", [ "v0" ] ],
+    [ "btn1:2.r", "uno:GND.1", "black", [ "v0" ] ],
+    [ "bz1:2", "uno:8", "red", [ "v0" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v0" ] ],
+    [ "led1:A", "uno:7", "green", [ "v0" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
