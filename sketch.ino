@@ -134,6 +134,10 @@ void loop() {
       simActive = true;
       simStart = millis();
       Serial.println(F("SIM,FALL_INJECTED"));
+    }    
+    if (c == 'c' || c == 'C') {
+      buttonPressed = true;   // simulated button press for automated tests
+      Serial.println(F("SIM,BUTTON"));
     }
   }
 

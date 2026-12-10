@@ -1,0 +1,44 @@
+Wearable Fall Detector - test report
+2026-12-10 17:03:14
+
+PASS  No false alarm at rest (5 s)  (state changes: none)
+PASS  Fall: FREEFALL detected
+PASS  Fall: IMPACT detected
+PASS  Fall: ALARM raised
+PASS  Fall: ALARM timing  (3.65 s after fall)
+PASS  Fall: ALERT_SENT after cancel window
+PASS  Fall: cancel window length  (10.05 s)
+PASS  Fall: button resets device after alert
+PASS  Cancel: ALARM raised
+PASS  Cancel: CANCELLED state
+PASS  Cancel: response time  (94 ms)
+PASS  Cancel: no alert sent afterwards
+
+12/12 checks passed
+
+Serial log:
+   0.000  >> c
+   0.023  SIM,BUTTON
+   6.145  >> c
+   6.173  SIM,BUTTON
+   7.244  >> f
+   7.273  SIM,FALL_INJECTED
+   7.337  STATE,FREEFALL
+   7.789  STATE,IMPACT
+  10.892  STATE,ALARM
+  15.274  SIM,END
+  20.940  STATE,ALERT_SENT
+  20.940  >> c
+  20.989  SIM,BUTTON
+  21.055  STATE,RESET
+  21.056  >> c
+  21.106  SIM,BUTTON
+  22.143  >> f
+  22.156  SIM,FALL_INJECTED
+  22.206  STATE,FREEFALL
+  22.672  STATE,IMPACT
+  25.756  STATE,ALARM
+  26.762  >> c
+  26.806  SIM,BUTTON
+  26.856  STATE,CANCELLED
+  30.205  SIM,END
